@@ -1,0 +1,1 @@
+<a href="{{ route('home') }}" class="brand" aria-label="Thamrin Jaya Group — beranda"><img src="{{ asset('images/logo.webp') }}" alt="Thamrin Jaya Group" class="brand-mark"><span class="brand-name">THAMRIN JAYA<span>G R O U P</span></span></a>
