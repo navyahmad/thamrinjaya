@@ -6,7 +6,6 @@ $gxWhatsappUrl = $footerWhatsapp ? 'https://wa.me/'.$footerWhatsapp.'?text='.url
 <section class="gx-banner" aria-label="Ajakan bekerja sama"><div class="shell">
 <div class="gx-banner-box" @if($gxBannerImg) style="--gx-bg:url('{{ $gxBannerImg }}')" @endif>
 <div class="gx-banner-copy">
-<p class="gx-banner-badge"><i aria-hidden="true"></i>{{ $company?->short_name }}@if($company?->sector) · {{ $company->sector }}@endif</p>
 <h2>Mari wujudkan kebutuhan Anda bersama <em>{{ $company?->short_name }}</em></h2>
 @if($company?->tagline)<p class="gx-banner-tagline">{{ $company->tagline }}</p>@endif
 <div class="gx-banner-actions">
