@@ -131,7 +131,7 @@ class PublicContentTest extends TestCase
         $home = $site->pages()->where('slug', 'home')->firstOrFail();
         Product::factory()->for($company)->create(['name' => 'Owned product']);
         Product::factory()->create(['name' => 'Other company product']);
-        $this->get(route('company.show', $company->slug))->assertOk()->assertSee('<title>SITE SEO</title>', false)->assertSee('Official footer')->assertSee('theme-maxtech')->assertSee('#123abc')->assertSee('images/maxtech.webp')->assertSee('Owned product')->assertDontSee('Other company product');
+        $this->get(route('company.show', $company->slug))->assertOk()->assertSee('<title>SITE SEO</title>', false)->assertSee('Official footer')->assertSee('theme-maxtech')->assertSee('--red:#6d28d9', false)->assertSee('images/maxtech.webp')->assertSee('Owned product')->assertDontSee('Other company product');
         $home->update(['meta_title' => '<script>PAGE SEO</script>', 'meta_description' => 'PAGE DESCRIPTION']);
         $this->get(route('company.show', $company->slug))->assertSee('&lt;script&gt;PAGE SEO&lt;/script&gt;', false)->assertDontSee('<script>PAGE SEO</script>', false)->assertSee('PAGE DESCRIPTION');
     }
@@ -247,7 +247,7 @@ class PublicContentTest extends TestCase
         ]);
 
         $this->get(route('company.show', $site->company->slug))->assertOk()
-            ->assertSee('cms-capacity-icon', false)->assertSee('500 tons')
+            ->assertSee('gx-cap-icon', false)->assertSeeInOrder(['<strong>500</strong>', '<span>tons</span>'], false)
             ->assertSee('Visi')->assertSee('Misi')->assertSee('Vision text')->assertSee('Mission text');
     }
 

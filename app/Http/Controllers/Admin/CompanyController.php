@@ -46,17 +46,13 @@ class CompanyController extends Controller
     {
         Gate::authorize('delete', $company);
         $media->delete($company, function (Company $locked): void {
-            foreach (['site', 'products', 'pillars', 'processSteps', 'inquiries', 'services'] as $relation) {
-                if ($locked->$relation()->exists()) {
-                    throw ValidationException::withMessages(['company' => 'Perusahaan masih memiliki situs atau konten. Nonaktifkan perusahaan untuk menyembunyikannya.']);
-                }
-            }
             if ($locked->is_active) {
                 throw ValidationException::withMessages(['company' => 'Nonaktifkan perusahaan sebelum menghapus.']);
             }
+            $locked->inquiries()->delete();
         });
 
-        return to_route('admin.dashboard')->with('success', 'Perusahaan kosong berhasil dihapus.');
+        return to_route('admin.dashboard')->with('success', 'Perusahaan berhasil dihapus.');
     }
 
     public function edit(Company $company): View

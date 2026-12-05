@@ -1,6 +1,9 @@
 <div class="gp-items gp-items-{{ $section->type }}">
 @foreach($records as $item)
-<article class="gp-item">
+<article @class(['gp-item', 'is-'.$item->key => $section->type === 'vision_mission'])>
+@if($subsidiaryLayout && $section->type === 'vision_mission' && $item->key === 'vision' && ($gxVisionPhoto = \App\Actions\Cms\MediaManager::url($company?->banner_path)))
+<img class="gx-vm-photo" src="{{ $gxVisionPhoto }}" alt="" loading="lazy">
+@endif
 @if($preview && !$item->is_active)<p class="demo-note">Item nonaktif</p>@endif
 @php($image = \App\Actions\Cms\MediaManager::url($item->image_path))
 @if(in_array($section->type, ['clients', 'csr', 'certifications'], true))
@@ -10,17 +13,39 @@
 </div>
 @endif
 <div class="gp-item-copy">
-@if($section->type === 'vision_mission')<span class="gp-index" aria-hidden="true">{{ $item->key === 'vision' ? '01' : '02' }}</span><span class="cms-kicker">{{ $item->key === 'vision' ? 'Visi' : 'Misi' }}</span>@endif
-<h3>{{ $item->title }}</h3>
-@if($section->type === 'capacity')
-<div class="gp-capacity-value">
-@if($icon = match($item->settings['icon'] ?? null) { 'factory' => '▦', 'quality' => '✓', 'clock' => '◷', 'price' => '¤', 'leaf' => '❧', 'award' => '★', default => null })<span class="cms-capacity-icon" aria-hidden="true">{{ $icon }}</span>@endif
-<strong>{{ $item->value }}</strong><span>{{ $item->unit }}</span>
+@if($section->type === 'vision_mission')
+<div class="gx-vm-head">
+@if($subsidiaryLayout)<span class="gx-vm-icon">@include('portal.gx-icon', ['icon' => $item->key === 'vision' ? 'eye' : 'target'])</span>@endif
+<span class="cms-kicker">{{ $item->key === 'vision' ? 'Visi' : 'Misi' }}</span>
+<span class="gp-index" aria-hidden="true">{{ $item->key === 'vision' ? '01' : '02' }}</span>
 </div>
 @endif
-@if($item->subtitle)<p>{{ $item->subtitle }}</p>@endif
+@if($section->type === 'capacity')
+@if($subsidiaryLayout && ($visual = config('subsidiary_highlights.'.($company?->slug ?? '').'.capacity.'.$loop->index)))
+<div class="gx-cap-media is-{{ $visual[1] }}"><img src="{{ asset($visual[0]) }}" alt="" loading="lazy"></div>
+@endif
+<span class="gx-cap-icon" aria-hidden="true">
+@switch($item->settings['icon'] ?? 'factory')
+@case('machine')
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.05 1.51 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+@break
+@case('quality')
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+@break
+@default
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M5 20V9l5 3V9l5 3V5h4v15"/></svg>
+@endswitch
+</span>
+@if($item->value)
+<div class="gp-capacity-value">
+<strong>{{ $item->value }}</strong>@if($item->unit)<span>{{ $item->unit }}</span>@endif
+</div>
+@endif
+@endif
+<h3>{{ $item->title }}</h3>
+@if($item->subtitle)<p class="gx-item-sub">{{ $item->subtitle }}</p>@endif
 @if($item->body)
-@if($subsidiaryLayout && $section->type === 'vision_mission' && str_contains($item->body, "\n"))
+@if($subsidiaryLayout && in_array($section->type, ['vision_mission', 'capacity'], true) && str_contains($item->body, "\n"))
 <ul class="gx-list">@foreach(array_values(array_filter(array_map('trim', explode("\n", $item->body)))) as $line)<li>{{ $line }}</li>@endforeach</ul>
 @else<p class="cms-copy">{{ $item->body }}</p>@endif
 @endif

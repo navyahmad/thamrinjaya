@@ -14,21 +14,24 @@
 @if($section->title || $section->subtitle)<div class="cms-section-head">@if($section->title)<h2>{{ $section->title }}</h2>@endif @if($section->subtitle && !($section->type === 'map' && $section->subtitle === \App\Actions\Cms\GlobalindoPilot::DEMO_MAP_SUBTITLE && !$content->demoMapPlaceholder($section, $site)))<p>{{ $section->subtitle }}</p>@endif</div>@endif
 @if($subsidiaryLayout && $section->type === 'clients' && $records->isNotEmpty())
 @php
+// Too few names to scroll without visibly repeating them: show each once.
+$gxStatic = $records->count() < 4;
 $gxRows = $records->count() >= 6 ? 2 : 1;
-$gxReps = max(1, (int) ceil(8 / $records->count()));
+$gxCopies = $gxStatic ? 1 : 2;
+$gxReps = $gxStatic ? 1 : max(1, (int) ceil(8 / $records->count()));
 @endphp
-<div class="gp-items gp-items-clients gx-marquee">
+<div @class(['gp-items gp-items-clients gx-marquee', 'is-static' => $gxStatic])>
 @for($row = 0; $row < $gxRows; $row++)
 <div @class(['gx-marquee-row', 'is-reverse' => $row % 2 === 1])><div class="gx-marquee-track">
-@for($copy = 0; $copy < 2; $copy++)
+@for($copy = 0; $copy < $gxCopies; $copy++)
 <ul class="gx-marquee-set" @if($copy === 1 || $row === 1) aria-hidden="true" @endif>
 @for($rep = 0; $rep < $gxReps; $rep++)
 @foreach($row === 1 ? $records->reverse() : $records as $item)
 @php($gxLogo = \App\Actions\Cms\MediaManager::url($item->image_path))
 @php($gxHref = $content->link($item->link_url, $page, $preview))
-<li class="gx-logo{{ $gxLogo ? ' has-logo' : '' }}">
+<li class="gx-logo{{ $gxLogo ? ' has-logo' : '' }}{{ (! $gxLogo && $item->subtitle) ? ' is-partner' : '' }}">
 @if($gxHref)<a href="{{ $gxHref }}" @if($copy === 1) tabindex="-1" @endif>@endif
-@if($gxLogo)<img src="{{ $gxLogo }}" alt="{{ $item->image_alt ?: $item->title }}" loading="lazy">@else<span class="gx-logo-mark" aria-hidden="true">+</span><span class="gx-logo-note">Logo belum tersedia</span>@endif
+@if($gxLogo)<img src="{{ $gxLogo }}" alt="{{ $item->image_alt ?: $item->title }}" loading="lazy">@elseif($item->subtitle)<span class="gx-partner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h6"/></svg></span>@if($item->subtitle)<span class="gx-partner-tag">{{ $item->subtitle }}</span>@endif @else<span class="gx-logo-mark" aria-hidden="true">+</span><span class="gx-logo-note">Logo belum tersedia</span>@endif
 <span class="gx-logo-name">{{ $item->title }}</span>
 @if($gxHref)</a>@endif
 </li>
@@ -60,6 +63,11 @@ $gxReps = max(1, (int) ceil(8 / $records->count()));
 @endif
 @if($subsidiaryLayout && $section->type === 'history')
 @php($gxHistoryImg = \App\Actions\Cms\MediaManager::url($narrative['image']) ?: \App\Actions\Cms\MediaManager::url($company?->banner_path))
+@php($milestones = config('subsidiary_milestones.'.($company?->slug ?? '')) ?: [
+    ['title' => 'Fondasi & Fokus', 'desc' => 'Menekuni bidang '.Str::lower((string) $company?->sector).' untuk kebutuhan industri B2B.'],
+    ['title' => 'Standar & Ketepatan', 'desc' => 'Pengawasan mutu terukur dari persiapan material hingga hasil siap kirim.'],
+    ['title' => 'Bagian dari Grup', 'desc' => 'Terintegrasi bersama lima unit usaha lain di bawah PT Thamrin Jaya Group.'],
+])
 <div class="gx-history-split">
     @if($gxHistoryImg)
         <figure class="gx-history-media">
@@ -69,18 +77,12 @@ $gxReps = max(1, (int) ceil(8 / $records->count()));
     <div class="gx-history-content">
         <p class="gx-history-lead">{{ $narrative['body'] }}</p>
         <ol class="gx-timeline">
-            <li>
-                <strong>Fondasi &amp; Fokus</strong>
-                <span>Menekuni bidang {{ Str::lower((string) $company?->sector) }} untuk kebutuhan industri B2B.</span>
-            </li>
-            <li>
-                <strong>Standar &amp; Ketepatan</strong>
-                <span>Pengawasan mutu terukur dari persiapan material hingga hasil siap kirim.</span>
-            </li>
-            <li>
-                <strong>Bagian dari Grup</strong>
-                <span>Terintegrasi bersama lima unit usaha lain di bawah PT Thamrin Jaya Group.</span>
-            </li>
+            @foreach($milestones as $ms)
+                <li>
+                    <strong>{{ $ms['title'] }}</strong>
+                    <span>{{ $ms['desc'] }}</span>
+                </li>
+            @endforeach
         </ol>
     </div>
 </div>
@@ -97,6 +99,10 @@ $gxReps = max(1, (int) ceil(8 / $records->count()));
 <div @class(['cms-cards', 'gx-product-track' => $subsidiaryLayout]) @if($subsidiaryLayout) data-catalog-track @endif>@foreach($records as $product)<article class="cms-card" data-category="{{ $product->category }}">@php($image = \App\Actions\Cms\MediaManager::url($product->image_path)) @php($illustration = !$image && $company && in_array($company->illustration, ['boxes', 'carton', 'pouch', 'machine', 'rolls', 'print'], true) ? asset('images/'.$company->illustration.'.svg') : null) @if($image)<img src="{{ $image }}" alt="{{ $product->name }}" loading="lazy">@elseif($subsidiaryLayout)<div class="gx-prod-dummy"><img src="{{ asset('images/products/'.(config('subsidiary_visuals.'.($company?->slug ?? ''), config('subsidiary_visuals.default')))[$loop->index % 4].'.webp') }}" alt="" loading="lazy"><span>Foto belum tersedia</span></div>@elseif($illustration)<div class="cms-media-fallback"><img src="{{ $illustration }}" alt="Ilustrasi bidang {{ $company->sector }}" loading="lazy"><span>Ilustrasi bidang</span></div>@endif<span class="cms-kicker">{{ $product->category }}</span><h3>{{ $product->name }}</h3>@if($subsidiaryLayout)@if($product->description)<p class="gx-prod-desc">{{ Str::limit($product->description, 64) }}</p>@endif<div class="gx-prod-actions"><button type="button" class="cms-link" data-open-dialog="product-{{ $section->id }}-{{ $product->id }}">Detail</button>@if($askUrl = $footerWhatsapp ? 'https://wa.me/'.$footerWhatsapp.'?text='.urlencode('Halo '.$site->resolvedName().', saya tertarik dengan produk '.$product->name.'.') : $content->link('#contact', $page, $preview))<a class="gx-prod-ask" href="{{ $askUrl }}" @if($footerWhatsapp) target="_blank" rel="noopener noreferrer" @endif><span>Tanya</span><i class="gx-ask-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>@endif</div>@else<button type="button" class="cms-link" data-open-dialog="product-{{ $section->id }}-{{ $product->id }}">Lihat detail <span aria-hidden="true">›</span></button>@endif<dialog class="preview-dialog" id="product-{{ $section->id }}-{{ $product->id }}" aria-label="{{ $product->name }}"><button class="dialog-close" data-close-dialog aria-label="Tutup">×</button><div @class(['preview-content', 'gp-product-dialog' => $subsidiaryLayout && $image])>@if($subsidiaryLayout && $image)<div class="gp-product-stage"><img class="gp-product-detail-image" src="{{ $image }}" alt="{{ $product->name }}" loading="lazy"></div>@endif<div class="gp-product-info"><span class="cms-kicker">{{ $product->category }}</span><h2>{{ $product->name }}</h2><p class="cms-copy">{{ $product->description }}</p><div class="gp-spec-box"><h3>Spesifikasi</h3><p class="cms-copy">{{ $product->specifications ?: 'Hubungi tim kami untuk informasi spesifikasi lengkap.' }}</p></div>@if($contactUrl = $content->link('#contact', $page, $preview))<a class="button" href="{{ $contactUrl }}"><span>Tanyakan produk</span><svg class="btn-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>@endif</div></div></dialog></article>@endforeach</div></div>
 @break
 @case('pillars') @case('process')
+@if($subsidiaryLayout && $section->type === 'pillars')
+@include('portal.subsidiary-pillars')
+@break
+@endif
 <ol class="cms-cards">@foreach($records as $record)<li class="cms-card">
 @if($section->type === 'process' && $subsidiaryLayout)
 @if($image = \App\Actions\Cms\MediaManager::url($record->image_path))<img src="{{ $image }}" alt="{{ $record->image_alt ?: $record->title }}" loading="lazy">@endif
@@ -129,10 +135,40 @@ $gxReps = max(1, (int) ceil(8 / $records->count()));
         <span class="gx-location-pin" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
-        <span class="gx-location-kicker">Lokasi Perusahaan</span>
+        <span class="gx-location-kicker">Lokasi &amp; Kontak Resmi</span>
         <h3>{{ $site->resolvedName() }}</h3>
         @if(!empty($contact['address']))<p class="gx-location-address">{{ $contact['address'] }}</p>@endif
         @if(!empty($contact['hours']))<p class="gx-location-hours">{{ $contact['hours'] }}</p>@endif
+        @php($unitWaDigits = preg_replace('/[^0-9]/', '', (string) ($company?->whatsapp ?? '')))
+        @if(!empty($contact['phone']) || $unitWaDigits || $contactEmail)
+        <ul class="gx-location-contacts">
+            @if(!empty($contact['phone']))
+            <li>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact['phone']) }}">{{ $contact['phone'] }}</a>
+            </li>
+            @endif
+            @if($unitWaDigits)
+            <li>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <a href="https://wa.me/{{ $unitWaDigits }}?text={{ urlencode('Halo '.$site->resolvedName().', saya ingin berkonsultasi mengenai produk/layanan Anda.') }}" target="_blank" rel="noopener noreferrer">WhatsApp: +{{ $unitWaDigits }}</a>
+            </li>
+            @endif
+            @if($contactEmail)
+            <li>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+            </li>
+            @endif
+        </ul>
+        @endif
+        @if($socialLinks->isNotEmpty())
+        <div class="gx-location-socials">
+            @foreach($socialLinks as $sLabel => $sUrl)
+                <a href="{{ $sUrl }}" target="_blank" rel="noopener noreferrer">{{ ucfirst($sLabel) }} ↗</a>
+            @endforeach
+        </div>
+        @endif
         <a class="gx-location-link" href="https://maps.google.com/?q={{ rawurlencode($contact['map_query']) }}" target="_blank" rel="noopener noreferrer">
             <span>Buka di Google Maps</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -163,9 +199,5 @@ $gxReps = max(1, (int) ceil(8 / $records->count()));
 </section>
 @endif
 @if($subsidiaryLayout && $section->type === 'capacity')
-@php($gxBannerImg = \App\Actions\Cms\MediaManager::url($company?->banner_path))
-<section class="gx-banner" aria-label="Ajakan bekerja sama"><div class="shell"><div class="gx-banner-box" @if($gxBannerImg) style="--gx-bg:url('{{ $gxBannerImg }}')" @endif>
-<p class="gx-eyebrow">{{ $company?->short_name }}</p><h2>Mari wujudkan kebutuhan Anda bersama {{ $company?->short_name }}</h2>
-<a class="button" href="{{ $footerWhatsapp ? 'https://wa.me/'.$footerWhatsapp.'?text='.urlencode('Halo '.$site->resolvedName().', saya ingin berdiskusi mengenai kebutuhan Anda.') : '#cluster-contact' }}" @if($footerWhatsapp) target="_blank" rel="noopener noreferrer" @endif><span>Hubungi kami</span><svg class="btn-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div></div></section>
+@include('portal.subsidiary-cta')
 @endif

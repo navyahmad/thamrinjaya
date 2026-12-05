@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         ];
         $banners = [
             'globalindo' => 'images/globalindo-building.jpg',
-            'multipack' => 'images/multipack-building.webp',
+            'multipack' => 'images/multipack-building.jpg',
             'hte-rotopack' => 'images/hte-rotopack-building.webp',
             'maxtech' => 'images/maxtech-building.webp',
             'sinar-jaya' => 'images/sinar-jaya-building.webp',

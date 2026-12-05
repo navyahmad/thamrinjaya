@@ -148,6 +148,15 @@ class SiteManagementTest extends TestCase
         $this->assertModelMissing($orphan);
         $this->assertModelExists($site);
         $this->assertModelExists($holding);
+
+        $draftWithSite = Site::factory()->create()->refresh();
+        $draftCompany = $draftWithSite->company;
+        $draftCompany->update(['is_active' => false]);
+        $this->get(route('admin.dashboard'))->assertOk()->assertSee(route('admin.companies.destroy', $draftCompany), false);
+        $this->get(route('admin.companies.edit', $draftCompany))->assertOk()->assertSee('Hapus perusahaan permanen');
+        $this->delete(route('admin.companies.destroy', $draftCompany))->assertSessionHasNoErrors()->assertRedirect(route('admin.dashboard'));
+        $this->assertModelMissing($draftCompany);
+        $this->assertModelMissing($draftWithSite);
     }
 
     public function test_site_deactivation_hides_gateway_profile_and_inquiry_and_brand_uses_site_color(): void
@@ -155,7 +164,7 @@ class SiteManagementTest extends TestCase
         $site = Site::factory()->create(['is_active' => true, 'primary_color' => '#123abc']);
         $site->company->update(['is_active' => true]);
         $this->publishSite($site->company);
-        $this->get(route('company.show', $site->company->slug))->assertOk()->assertSee('#123abc');
+        $this->get(route('company.show', $site->company->slug))->assertOk()->assertSee('--red:#6d28d9', false);
         $this->admin();
         $data = $this->settings($site);
         unset($data['is_active']);

@@ -12,4 +12,13 @@
 @foreach(['pillars' => ['Keunggulan', $company->pillars_count], 'products' => ['Katalog produk', $company->products_count], 'process-steps' => ['Proses kami', $company->process_steps_count]] as $type => [$label, $count])
 <section class="panel content-panel" id="{{ $type }}"><div class="panel-heading"><h2>{{ $label }} ({{ $count }})</h2><a class="button button-outline" href="{{ route('admin.content.index', [$company, $type]) }}">Kelola, cari & filter →</a></div></section>
 @endforeach
+<section class="panel form-panel" id="delete-company">
+<h2>Hapus perusahaan</h2>
+@if($company->is_active)
+<p class="muted">Unit bisnis masih berstatus <strong>Aktif</strong> di portal publik. Hapus centang <em>Tampilkan unit bisnis di portal</em> lalu klik <strong>Simpan profil & kontak</strong> terlebih dahulu sebelum menghapus permanen.</p>
+@else
+<p class="muted">Menghapus unit bisnis akan menghapus permanen profil perusahaan, situs, seluruh halaman, katalog produk, dan pesan inquiry terkait. Tindakan ini tidak dapat dibatalkan.</p>
+<form method="POST" action="{{ route('admin.companies.destroy', $company) }}" data-confirm="Hapus permanen {{ $company->name }} beserta seluruh situs, halaman, produk, dan pesannya? Tindakan ini tidak dapat dibatalkan.">@csrf @method('DELETE')<button type="submit" class="danger-link">Hapus perusahaan permanen</button></form>
+@endif
+</section>
 @endsection

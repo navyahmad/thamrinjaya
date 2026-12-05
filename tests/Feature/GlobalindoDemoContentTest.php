@@ -23,7 +23,7 @@ class GlobalindoDemoContentTest extends TestCase
         $this->seed(GlobalindoDemoContentSeeder::class);
 
         $response = $this->get(route('company.show', 'globalindo'))->assertOk()
-            ->assertSeeInOrder(['id="cluster-about-us-vision-mission"', 'id="cluster-home-clients"', 'id="cluster-home-capacity"', 'id="cluster-home-csr"', 'id="cluster-about-us-certifications"', 'id="cluster-about-us-the-group"', 'id="cluster-contact-map"', 'id="cluster-contact-contact"'], false)
+            ->assertSeeInOrder(['id="cluster-about-us-vision-mission"', 'id="cluster-home-capacity"', 'id="cluster-home-clients"', 'id="cluster-home-csr"', 'id="cluster-about-us-certifications"', 'id="cluster-about-us-the-group"', 'id="cluster-contact-map"', 'id="cluster-contact-contact"'], false)
             ->assertSee('Logo Klien 04')->assertSee('Data simulasi')
             ->assertSee('bukan misi resmi Globalindo')->assertSee('Dokumen sertifikasi belum tersedia')
             ->assertSee('Placeholder peta, bukan lokasi Globalindo.')

@@ -60,10 +60,19 @@
                 <h3>{{ $company->short_name }}</h3>
                 <p>{{ $company->name }}</p>
                 <small>{{ $company->products_count }} produk · {{ $company->inquiries_count }} inquiry @if($company->is_demo) · Konten contoh @endif</small>
-                <a href="{{ route('admin.companies.edit', $company) }}" class="text-link">
-                    <span>Kelola perusahaan</span>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
+                <div class="admin-card-actions">
+                    <a href="{{ route('admin.companies.edit', $company) }}" class="text-link">
+                        <span>Kelola perusahaan</span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    @if(!$company->is_active)
+                        <form method="POST" action="{{ route('admin.companies.destroy', $company) }}" data-confirm="Hapus permanen unit bisnis {{ $company->short_name }} beserta seluruh situs dan kontennya? Tindakan ini tidak dapat dibatalkan.">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="danger-link">Hapus</button>
+                        </form>
+                    @endif
+                </div>
             </div>
         </article>
     @endforeach

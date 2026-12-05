@@ -117,7 +117,7 @@ class ContentRegistry
         $keys = $section->type === 'certifications' ? 'icon,issuer' : 'icon';
         Validator::make(['settings' => $item->settings], [
             'settings' => ['nullable', 'array:'.$keys],
-            'settings.icon' => ['sometimes', Rule::in(['factory', 'quality', 'clock', 'price', 'leaf', 'award'])],
+            'settings.icon' => ['sometimes', Rule::in(['factory', 'machine', 'quality', 'clock', 'price', 'leaf', 'award'])],
             'settings.issuer' => ['sometimes', 'string', 'max:255'],
         ])->validate();
     }

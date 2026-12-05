@@ -42,7 +42,7 @@ class SectionItemRequest extends FormRequest
             'image_alt' => ['nullable', 'string', 'max:255'],
             'occurred_on' => ['nullable', 'date_format:Y-m-d'],
             'issuer' => ['nullable', 'string', 'max:255'],
-            'icon' => ['nullable', Rule::in(['factory', 'quality', 'clock', 'price', 'leaf', 'award'])],
+            'icon' => ['nullable', Rule::in(['factory', 'machine', 'quality', 'clock', 'price', 'leaf', 'award'])],
             'image' => [...MediaManager::imageRules(), Rule::prohibitedIf($this->boolean('remove_image'))],
             'file' => ['nullable', 'file', 'mimes:pdf', 'max:10240', Rule::prohibitedIf($this->boolean('remove_file'))],
             'link_label' => ['nullable', 'required_with:link_url', 'string', 'max:100'],

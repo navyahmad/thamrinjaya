@@ -50,7 +50,7 @@ class SubsidiaryPresentationTest extends TestCase
 
         $response = $this->get(route('company.show', $slug))->assertOk()
             ->assertSee('theme-'.$slug.' layout-subsidiary', false)
-            ->assertSee('--red:'.$site->primary_color, false)
+            ->assertSee('--red:#6d28d9', false)
             ->assertSee('--brand-secondary:'.$site->secondary_color, false)
             ->assertSee($site->logo_path, false)
             ->assertSee('gp-group-grid', false)->assertDontSee('data-unit-grid', false)

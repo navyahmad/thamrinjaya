@@ -53,7 +53,11 @@ if ($subsidiaryLayout) {
             ->flatMap(fn ($block) => $block['entries'] ?? [])
             ->filter(fn ($entry) => $entry['section']->type === 'pillars')
             ->values();
-        $remainingHome = $afterAboutHome->reject(fn ($entry) => $entry['section']->type === 'pillars')->values();
+        $homeTypeOrder = ['services' => 1, 'capacity' => 2, 'clients' => 3, 'csr' => 4];
+        $remainingHome = $afterAboutHome
+            ->reject(fn ($entry) => $entry['section']->type === 'pillars')
+            ->sortBy(fn ($entry) => $homeTypeOrder[$entry['section']->type] ?? 99)
+            ->values();
         $blocks = [];
         $blocks[] = ['key' => 'home', 'id' => 'cluster-home', 'entries' => $homeEntries->slice(0, $cut + 1)->reject(fn ($entry) => $entry['section']->type === 'pillars')->values()->all()];
         $blocks[] = ['key' => 'about-us', 'id' => 'cluster-about-us', 'entries' => $early->all()];
@@ -98,18 +102,38 @@ if ($subsidiaryLayout) {
 @endforeach
 @endif
 </main>
-<footer class="cms-footer"><div class="shell">
-<div class="cms-footer-main">
-<div class="cms-footer-about"><div class="cms-footer-brand">@if($footerLogo = \App\Actions\Cms\MediaManager::url($site->logo_path))<img class="cms-footer-logo" src="{{ $footerLogo }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}">@endif<strong>{{ $site->resolvedName() }}</strong></div>@if($site->footer_description)<p class="cms-copy">{{ $site->footer_description }}</p>@endif
-@if($socialLinks->isNotEmpty())<div class="cms-footer-social">@foreach($socialLinks as $label => $url)<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ ucfirst($label) }} ↗</a>@endforeach</div>@endif</div>
-@if($footerMenu)<nav class="cms-footer-links" aria-label="Navigasi footer"><span class="cms-footer-title">Jelajahi</span>@include('portal.dynamic-menu', ['nodes' => $footerMenu])</nav>@endif
-@if($contactEmail || !empty($contact['address']))<div class="cms-footer-contact"><span class="cms-footer-title">Kontak</span>
-@if($contactEmail)<a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>@endif
-@if(!empty($contact['address']))<p class="cms-copy">{{ $contact['address'] }}</p>@endif
-</div>@endif
+@php($footerUnits = $content->companies())
+@php($footerLogoUrl = \App\Actions\Cms\MediaManager::url($site->logo_path) ?: asset('images/logo.webp'))
+@php($footerWaHref = $footerWhatsapp ? 'https://wa.me/'.$footerWhatsapp.'?text='.urlencode('Halo '.$site->resolvedName().', saya ingin bertanya lebih lanjut mengenai layanan Anda.') : ($subsidiaryLayout ? '#contact' : route('group.contact')))
+<footer class="cms-footer">
+<div class="shell">
+<div class="cms-footer-top">
+<div class="cms-footer-about">
+<img class="cms-footer-logo" src="{{ $footerLogoUrl }}" alt="{{ $site->logo_alt ?: $site->resolvedName() }}" loading="lazy">
+<div class="cms-footer-about-copy">
+<strong>{{ $site->resolvedName() }}</strong>
+@if($site->footer_description)<p class="cms-copy">{{ $site->footer_description }}</p>@endif
+@if($socialLinks->isNotEmpty())<div class="cms-footer-social">@foreach($socialLinks as $label => $url)<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ ucfirst($label) }} ↗</a>@endforeach</div>@endif
 </div>
-<div class="cms-footer-legal"><span>© {{ date('Y') }} {{ $site->copyright_text ?: $site->resolvedName() }}</span>@unless($subsidiaryLayout)<div class="cms-footer-phones">@foreach(['+62 821-3146-4648', '+62 811-3473-996', '+62 821-4164-8128'] as $groupPhone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $groupPhone) }}">{{ $groupPhone }}</a>@endforeach</div>@endunless</div>
-</div></footer>
+</div>
+@if($footerMenu)<nav class="cms-footer-links" aria-label="Navigasi footer">@include('portal.dynamic-menu', ['nodes' => $footerMenu])</nav>@endif
+<div class="cms-footer-cta">
+<a class="cms-footer-wa-btn" href="{{ $footerWaHref }}" @if($footerWhatsapp) target="_blank" rel="noopener noreferrer" @endif ><span>Hubungi kami via WhatsApp</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+@if($footerUnits->isNotEmpty())
+<div class="cms-footer-units" aria-label="Unit usaha">
+<span class="cms-footer-units-label">UNIT USAHA</span>
+@foreach($footerUnits as $fUnit)<a href="{{ route('company.show', $fUnit->slug) }}">{{ $fUnit->short_name }}</a>@endforeach
+</div>
+@endif
+<div class="cms-footer-legal">
+<span>© {{ date('Y') }} {{ $site->copyright_text ?: $site->resolvedName() }}</span>
+<div class="cms-footer-phones">@foreach(['+62 821-3146-4648', '+62 811-3473-996', '+62 821-4164-8128'] as $groupPhone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $groupPhone) }}">{{ $groupPhone }}</a>@endforeach</div>
+</div>
+</div>
+@include('portal.footer-scene')
+</footer>
 @if($subsidiaryLayout)@include('portal.whatsapp-panel')
 @elseif($footerWhatsapp)<a class="wa-float" href="https://wa.me/{{ $footerWhatsapp }}?text={{ urlencode('Halo '.$site->resolvedName().', saya ingin bertanya lebih lanjut mengenai layanan Anda.') }}" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp {{ $site->resolvedName() }}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.1 3 3.5 8.6 3.5 15.5c0 2.5.7 4.8 1.9 6.8L3 29l6.9-2.3c1.9 1 4 1.6 6.1 1.6 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm0 22.7c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.1 1.4 1.3-4-.3-.4a10.2 10.2 0 0 1-1.6-5.5C5.4 9.7 10.2 5 16 5s10.6 4.7 10.6 10.5S21.8 25.7 16 25.7zm5.8-7.9c-.3-.2-1.9-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>@endif
 </body></html>
