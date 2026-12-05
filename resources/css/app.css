@@ -1333,18 +1333,24 @@
 .pa-icon { position: absolute; right: 22px; top: 22px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fff; color: color-mix(in srgb, var(--red) 80%, #20113b); }
 .pa-card strong { font-size: clamp(36px, 4vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
 .pa-label { margin-top: 8px; font-size: 15px; opacity: .95; }
-.pc-section { padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 96px); background: #fff; }
-.pc-title { text-align: center; font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
-.pc-wrap { display: flex; align-items: center; gap: 14px; margin-top: 32px; }
-.pc-nav { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #7b7f84; color: #fff; cursor: pointer; transition: background .2s ease, transform .2s ease; }
-.pc-nav:hover { background: var(--red); transform: scale(1.06); }
-.pc-track { display: flex; flex: 1; gap: 28px; margin: 0; padding: 6px 4px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.pc-track::-webkit-scrollbar { display: none; }
-.pc-track li { flex: 0 0 clamp(150px, 19%, 210px); display: grid; place-items: center; height: 96px; padding: 10px 14px; scroll-snap-align: start; }
-.pc-track img { max-width: 100%; max-height: 72px; object-fit: contain; filter: grayscale(.35); opacity: .85; transition: filter .3s ease, opacity .3s ease, transform .3s ease; }
-.pc-track li:hover img { filter: none; opacity: 1; transform: scale(1.06); }
+.pc-section { position: relative; overflow: hidden; padding-block: clamp(56px, 7vw, 92px); background: linear-gradient(155deg, #16102b 0%, #231845 100%); color: #fff; }
+.pc-section::before { content: ""; position: absolute; right: -140px; top: -160px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--red) 55%, transparent), transparent 68%); pointer-events: none; }
+.pc-section .shell { position: relative; }
+.pc-head { text-align: center; margin-bottom: clamp(32px, 4vw, 48px); }
+.pc-title { margin: 0; font-size: clamp(26px, 3vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; color: #fff; }
+.pc-title::after { content: ""; display: block; width: 44px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: var(--red); }
+.pc-subtitle { max-width: 56ch; margin: 14px auto 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.55; color: rgb(255 255 255 / .72); }
+.pc-marquee { display: grid; gap: 18px; width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.pc-marquee:hover .gx-marquee-track { animation-play-state: paused; }
+.pc-logo { flex: none; }
+.pc-logo a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 248px; height: 122px; padding: 14px 20px; border: 1px solid rgb(255 255 255 / .22); border-radius: 20px; background: #fff; color: #1d1536; text-decoration: none; box-shadow: 0 18px 36px -22px rgb(0 0 0 / .65); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.pc-logo a:hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 22px 38px -18px color-mix(in srgb, var(--red) 75%, transparent); }
+.pc-logo img { max-width: 100%; max-height: 58px; object-fit: contain; transition: transform .3s ease; }
+.pc-logo a:hover img { transform: scale(1.04); }
+.pc-logo-name { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: #5b4b8a; opacity: .88; }
 @media (max-width: 900px) { .pa-grid { grid-template-columns: 1fr; gap: 16px; } .pa-card { min-height: 190px; } }
-@media (max-width: 520px) { .pc-wrap { gap: 8px; } .pc-nav { width: 36px; height: 36px; } .pc-track { gap: 14px; } .pc-track li { flex-basis: 42%; } }
+@media (max-width: 640px) { .pc-logo a { width: 184px; height: 104px; padding: 12px 14px; border-radius: 16px; } .pc-logo img { max-height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .pc-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
 
 /* ===== Landing — company profile video (Google Drive, click to load) ===== */
 .pv-section { padding-block: clamp(24px, 4vw, 56px) clamp(56px, 7vw, 104px); background: #fff; }

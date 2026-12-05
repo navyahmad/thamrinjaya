@@ -70,15 +70,32 @@ $clientUnits = $records->filter(fn ($unit) => $unit->site?->logo_path)->values()
 </div>
 </section>
 @if($clientUnits->isNotEmpty())
+@php $pcReps = max(2, (int) ceil(8 / $clientUnits->count())); @endphp
 <section class="pc-section" id="client" aria-labelledby="client-title">
 <div class="shell">
-<h2 class="pc-title" id="client-title" data-reveal>Dipercaya oleh perusahaan-perusahaan terkemuka</h2>
-<div class="pc-wrap" data-pc>
-<button type="button" class="pc-nav" data-pc-prev aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-<ul class="pc-track" data-pc-track tabindex="0" aria-label="Logo klien">
-@foreach($clientUnits as $unit)<li><img src="{{ \App\Actions\Cms\MediaManager::url($unit->site->logo_path) }}" alt="{{ $unit->site->logo_alt ?: $unit->name }}" loading="lazy"></li>@endforeach
+<div class="pc-head" data-reveal>
+<h2 class="pc-title" id="client-title">Dipercaya oleh perusahaan-perusahaan terkemuka</h2>
+<p class="pc-subtitle">Unit usaha manufaktur dan industri strategis yang tergabung dalam jaringan Thamrin Jaya Group.</p>
+</div>
+<div class="pc-marquee">
+@for($row = 0; $row < 2; $row++)
+<div @class(['gx-marquee-row', 'is-reverse' => $row % 2 === 1])><div class="gx-marquee-track">
+@for($copy = 0; $copy < 2; $copy++)
+<ul class="gx-marquee-set" @if($copy === 1 || $row === 1) aria-hidden="true" @endif>
+@for($rep = 0; $rep < $pcReps; $rep++)
+@foreach($row === 1 ? $clientUnits->reverse() : $clientUnits as $unit)
+<li class="pc-logo">
+<a href="{{ route('company.show', $unit->slug) }}" @if($copy === 1 || $row === 1) tabindex="-1" @endif>
+<img src="{{ \App\Actions\Cms\MediaManager::url($unit->site->logo_path) }}" alt="{{ $unit->site->logo_alt ?: $unit->name }}" loading="lazy">
+<span class="pc-logo-name">{{ $unit->short_name }}</span>
+</a>
+</li>
+@endforeach
+@endfor
 </ul>
-<button type="button" class="pc-nav" data-pc-next aria-label="Berikutnya"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+@endfor
+</div></div>
+@endfor
 </div>
 </div>
 </section>
