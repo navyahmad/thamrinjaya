@@ -1,12 +1,12 @@
 <div class="cms-footer-scene" aria-hidden="true">
-<svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+<svg viewBox="0 4 1440 150" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
 <defs>
 <pattern id="tj-footer-hatch" width="22" height="22" patternTransform="rotate(28)" patternUnits="userSpaceOnUse">
 <line x1="0" y1="0" x2="0" y2="22" stroke="currentColor" stroke-width="1" stroke-opacity=".14"/>
 </pattern>
 </defs>
-<rect x="0" y="4" width="1440" height="136" fill="url(#tj-footer-hatch)"/>
-<path d="M0 64 Q190 22 448 48 T890 38 T1440 52" stroke="currentColor" stroke-width="1" stroke-opacity=".22"/>
+<rect x="-960" y="4" width="3360" height="136" fill="url(#tj-footer-hatch)"/>
+<path d="M-960 52 Q-480 74 0 64 Q190 22 448 48 T890 38 T1440 52 T2400 50" stroke="currentColor" stroke-width="1" stroke-opacity=".22"/>
 
 <!-- Vertical panel dividers -->
 <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -16,22 +16,18 @@
 <line x1="1042" y1="8" x2="1042" y2="140"/>
 </g>
 
-<!-- Panel 1: Left trees & grass tufts -->
+<!-- Rumput kecil -->
+<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+@foreach([24, 96, 203, 684, 718, 800] as $x)<path d="M{{ $x }} 140 l-3 -6 M{{ $x }} 140 l3 -6"/>
+@endforeach
+</g>
+
+<!-- Pohon: [pusat x, puncak mahkota, lebar]; termasuk pengisi sisi untuk layar lebar -->
 <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M24 140 l-3 -6 M24 140 l3 -6"/>
-<rect x="44" y="34" width="42" height="82" rx="21" fill="#f3edfe" fill-opacity=".75"/>
-<line x1="65" y1="54" x2="65" y2="140"/>
-<path d="M65 76 l-9 -9 M65 88 l10 -9 M65 100 l-8 -8"/>
-
-<path d="M96 140 l-3 -5 M96 140 l3 -5"/>
-<rect x="104" y="46" width="38" height="72" rx="19" fill="#f3edfe" fill-opacity=".75"/>
-<line x1="123" y1="64" x2="123" y2="140"/>
-<path d="M123 84 l-8 -8 M123 95 l8 -8"/>
-
-<rect x="150" y="38" width="44" height="80" rx="22" fill="#f3edfe" fill-opacity=".75"/>
-<line x1="172" y1="58" x2="172" y2="140"/>
-<path d="M172 80 l-9 -9 M172 92 l9 -9"/>
-<path d="M203 140 l-3 -6 M203 140 l3 -6"/>
+@foreach([[-640, 76, 32], [-598, 70, 36], [-420, 80, 30], [-250, 72, 36], [-205, 82, 30], [-82, 74, 34], [-38, 68, 38], [65, 72, 34], [123, 82, 30], [172, 75, 35], [597, 82, 33], [636, 70, 39], [764, 76, 38], [1307, 78, 33], [1345, 70, 37], [1385, 80, 33], [1478, 72, 36], [1522, 82, 30], [1648, 76, 34], [1820, 70, 38], [1862, 80, 30], [2040, 74, 35]] as [$x, $top, $w])
+<rect x="{{ $x - $w / 2 }}" y="{{ $top }}" width="{{ $w }}" height="{{ 122 - $top }}" rx="{{ $w / 2 }}" fill="#f3edfe" fill-opacity=".8"/>
+<path d="M{{ $x }} {{ $top + 12 }} V140 M{{ $x }} {{ $top + 27 }} l-7 -7 M{{ $x }} {{ $top + 36 }} l7 -7"/>
+@endforeach
 </g>
 
 <!-- Panel 2: Factory Warehouse #1 -->
@@ -62,7 +58,7 @@
 <line x1="406" y1="80" x2="426" y2="80"/>
 </g>
 
-<!-- Panel 3: Stacked Cartons & Parkland Trees -->
+<!-- Panel 3: Stacked Cartons -->
 <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <!-- Bottom-left carton -->
 <rect x="468" y="94" width="44" height="46" fill="#f3edfe" fill-opacity=".82"/>
@@ -73,24 +69,6 @@
 <!-- Top carton -->
 <rect x="478" y="54" width="42" height="40" fill="#f3edfe" fill-opacity=".9"/>
 <rect x="494" y="54" width="10" height="11"/>
-
-<!-- Center overlapping trees -->
-<rect x="576" y="48" width="42" height="70" rx="21" fill="#f3edfe" fill-opacity=".75"/>
-<line x1="597" y1="66" x2="597" y2="140"/>
-<path d="M597 86 l-8 -8 M597 98 l8 -8"/>
-
-<rect x="612" y="34" width="48" height="84" rx="24" fill="#f3edfe" fill-opacity=".85"/>
-<line x1="636" y1="54" x2="636" y2="140"/>
-<path d="M636 78 l-9 -9 M636 92 l10 -9"/>
-
-<path d="M684 140 l-3 -6 M684 140 l3 -6"/>
-<path d="M718 140 l-3 -5 M718 140 l3 -5"/>
-
-<!-- Single tree -->
-<rect x="740" y="40" width="48" height="78" rx="24" fill="#f3edfe" fill-opacity=".8"/>
-<line x1="764" y1="60" x2="764" y2="140"/>
-<path d="M764 82 l-9 -9 M764 94 l9 -9"/>
-<path d="M800 140 l-3 -6 M800 140 l3 -6"/>
 </g>
 
 <!-- Panel 4: Factory Office Building #2 -->
@@ -109,7 +87,7 @@
 <line x1="854" y1="128" x2="936" y2="128"/>
 </g>
 
-<!-- Panel 5: THAMRIN JAYA Signboard, TJ GROUP Box Truck & Right Trees -->
+<!-- Panel 5: THAMRIN JAYA Signboard, TJ GROUP Box Truck -->
 <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <!-- Background dock windows -->
 <rect x="1054" y="54" width="18" height="20"/>
@@ -131,23 +109,10 @@
 <circle cx="1110" cy="128" r="11" fill="#f3edfe"/><circle cx="1110" cy="128" r="4.2"/>
 <circle cx="1190" cy="128" r="11" fill="#f3edfe"/><circle cx="1190" cy="128" r="4.2"/>
 <circle cx="1242" cy="128" r="11" fill="#f3edfe"/><circle cx="1242" cy="128" r="4.2"/>
-
-<!-- Right cluster of 3 trees -->
-<rect x="1286" y="42" width="42" height="76" rx="21" fill="#f3edfe" fill-opacity=".75"/>
-<line x1="1307" y1="60" x2="1307" y2="140"/>
-<path d="M1307 82 l-8 -8 M1307 94 l8 -8"/>
-
-<rect x="1322" y="32" width="46" height="86" rx="23" fill="#f3edfe" fill-opacity=".85"/>
-<line x1="1345" y1="54" x2="1345" y2="140"/>
-<path d="M1345 78 l-9 -9 M1345 92 l9 -9"/>
-
-<rect x="1364" y="44" width="42" height="74" rx="21" fill="#f3edfe" fill-opacity=".8"/>
-<line x1="1385" y1="62" x2="1385" y2="140"/>
-<path d="M1385 84 l-8 -8 M1385 96 l8 -8"/>
 </g>
 
 <!-- Continuous ground line & road track -->
-<line x1="0" y1="140" x2="1440" y2="140" stroke="currentColor" stroke-width="1.8"/>
+<line x1="-960" y1="140" x2="2400" y2="140" stroke="currentColor" stroke-width="1.8"/>
 <line x1="1044" y1="150" x2="1284" y2="150" stroke="currentColor" stroke-width="1.3" stroke-dasharray="9 6" stroke-opacity=".32"/>
 </svg>
 </div>
