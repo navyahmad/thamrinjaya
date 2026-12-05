@@ -685,6 +685,7 @@
 .layout-subsidiary .cms-section-about .cms-section-head { text-align: left; margin-bottom: 14px; }
 .layout-subsidiary .cms-section-about .cms-section-head h2 { display: inline-block; padding: 7px 16px; border-radius: 999px; background: var(--amber-soft); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
 .layout-subsidiary .cms-section-about .cms-section-head h2::after { display: none; }
+.layout-subsidiary .cms-section-about .cms-section-head p { margin: 12px 0 0; }
 
 /* Hero */
 .layout-subsidiary .gx-hero { background: none; padding-block: 18px 0; overflow: visible; }
@@ -711,7 +712,9 @@
 .layout-subsidiary .gx-hero .gp-carousel-controls { width: auto; justify-content: center; margin-top: 16px; }
 
 /* About: three-up */
-.gx-about-heading { max-width: 22ch; margin-bottom: 30px; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; }
+.gx-about-head { margin-bottom: 28px; }
+.gx-about-heading { max-width: 22ch; margin: 0; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; }
+.gx-about-subtitle { max-width: 54ch; margin: 12px 0 0; font-size: clamp(15px, 1.45vw, 18px); line-height: 1.55; color: var(--muted); }
 .gx-about { display: grid; grid-template-columns: 1.15fr 1fr .8fr; gap: 20px; }
 .gx-about > * { min-width: 0; border-radius: 24px; }
 .gx-about-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: clamp(24px, 3vw, 38px); background: var(--amber-soft); }

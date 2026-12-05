@@ -11,7 +11,7 @@
 <section @class(['cms-section', 'cms-section-'.$section->type, 'cms-band' => $band]) id="{{ $sectionAnchor }}">
 <div class="shell">
 @if($preview && !$section->is_active)<p class="demo-note">Section nonaktif</p>@endif
-@if($section->title || $section->subtitle)<div class="cms-section-head">@if($section->title)<h2>{{ $section->title }}</h2>@endif @if($section->subtitle && !($section->type === 'map' && $section->subtitle === \App\Actions\Cms\GlobalindoPilot::DEMO_MAP_SUBTITLE && !$content->demoMapPlaceholder($section, $site)))<p>{{ $section->subtitle }}</p>@endif</div>@endif
+@if($section->title || ($section->subtitle && !($subsidiaryLayout && $section->type === 'about')))<div class="cms-section-head">@if($section->title)<h2>{{ $section->title }}</h2>@endif @if($section->subtitle && !($subsidiaryLayout && $section->type === 'about') && !($section->type === 'map' && $section->subtitle === \App\Actions\Cms\GlobalindoPilot::DEMO_MAP_SUBTITLE && !$content->demoMapPlaceholder($section, $site)))<p>{{ $section->subtitle }}</p>@endif</div>@endif
 @if($subsidiaryLayout && $section->type === 'clients' && $records->isNotEmpty())
 @php
 // Too few names to scroll without visibly repeating them: show each once.
@@ -51,7 +51,10 @@ $gxReps = $gxStatic ? 1 : max(1, (int) ceil(8 / $records->count()));
 @if($subsidiaryLayout && $section->type === 'about')
 @php($gxSector = preg_split('/\s*&\s*/', (string) $company?->sector))
 @php($gxAboutImg = \App\Actions\Cms\MediaManager::url($narrative['image']) ?: \App\Actions\Cms\MediaManager::url($company?->banner_path))
+<div class="gx-about-head">
 <h3 class="gx-about-heading">Mengenal {{ $company?->short_name }}, mitra {{ Str::lower((string) $company?->sector) }} Anda</h3>
+@if($section->subtitle)<p class="gx-about-subtitle">{{ $section->subtitle }}</p>@endif
+</div>
 <div @class(['gx-about', 'no-photo' => ! $gxAboutImg])>
 <article class="gx-about-copy"><p class="cms-statement cms-copy">{{ $narrative['body'] }}</p>
 <div class="gx-chips">@foreach($gxSector as $chip)@if($chip)<span>{{ $chip }}</span>@endif @endforeach</div>
