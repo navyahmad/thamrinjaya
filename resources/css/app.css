@@ -1097,15 +1097,12 @@
 .gx-marquee-row { overflow: hidden; }
 .gx-marquee-track { display: flex; width: max-content; animation: gx-marquee 44s linear infinite; }
 .gx-marquee-row.is-reverse .gx-marquee-track { animation-direction: reverse; animation-duration: 52s; }
-.gx-marquee:hover .gx-marquee-track { animation-play-state: paused; }
 .gx-marquee-set { display: flex; flex: none; gap: 18px; padding: 6px 18px 6px 0; margin: 0; list-style: none; }
 @keyframes gx-marquee { to { transform: translateX(-50%); } }
 .gx-logo { flex: none; }
-.gx-logo > a, .gx-logo:not(:has(> a)) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 232px; height: 128px; padding: 14px 18px; border: 1px solid rgb(255 255 255 / .16); border-radius: 22px; background: rgb(255 255 255 / .06); color: #fff; text-decoration: none; transition: transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease; }
-.gx-logo:hover > a, .gx-logo:not(:has(> a)):hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 20px 36px -20px color-mix(in srgb, var(--red) 80%, transparent); }
+.gx-logo > a, .gx-logo:not(:has(> a)) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 232px; height: 128px; padding: 14px 18px; border: 1px solid rgb(255 255 255 / .16); border-radius: 22px; background: rgb(255 255 255 / .06); color: #fff; text-decoration: none; }
 .gx-logo.has-logo > a, .gx-logo.has-logo:not(:has(> a)) { background: #fff; border-color: #fff; color: var(--gx-dark); }
-.gx-logo img { max-width: 100%; max-height: 62px; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .3s ease, opacity .3s ease; }
-.gx-logo:hover img { filter: none; opacity: 1; }
+.gx-logo img { max-width: 100%; max-height: 62px; object-fit: contain; }
 .gx-logo-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: var(--on-brand); font-size: 22px; font-weight: 700; }
 .gx-logo-note { font-size: 11.5px; color: rgb(255 255 255 / .62); }
 .gx-logo-name { font-size: 13px; font-weight: 600; letter-spacing: -.01em; text-align: center; }
@@ -1341,12 +1338,9 @@
 .pc-title::after { content: ""; display: block; width: 44px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: var(--red); }
 .pc-subtitle { max-width: 56ch; margin: 14px auto 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.55; color: rgb(255 255 255 / .72); }
 .pc-marquee { display: grid; gap: 18px; width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.pc-marquee:hover .gx-marquee-track { animation-play-state: paused; }
 .pc-logo { flex: none; }
-.pc-logo a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 248px; height: 122px; padding: 14px 20px; border: 1px solid rgb(255 255 255 / .22); border-radius: 20px; background: #fff; color: #1d1536; text-decoration: none; box-shadow: 0 18px 36px -22px rgb(0 0 0 / .65); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-.pc-logo a:hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 22px 38px -18px color-mix(in srgb, var(--red) 75%, transparent); }
-.pc-logo img { max-width: 100%; max-height: 58px; object-fit: contain; transition: transform .3s ease; }
-.pc-logo a:hover img { transform: scale(1.04); }
+.pc-logo a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 248px; height: 122px; padding: 14px 20px; border: 1px solid rgb(255 255 255 / .22); border-radius: 20px; background: #fff; color: #1d1536; text-decoration: none; box-shadow: 0 18px 36px -22px rgb(0 0 0 / .65); }
+.pc-logo img { max-width: 100%; max-height: 58px; object-fit: contain; }
 .pc-logo-name { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: #5b4b8a; opacity: .88; }
 @media (max-width: 900px) { .pa-grid { grid-template-columns: 1fr; gap: 16px; } .pa-card { min-height: 190px; } }
 @media (max-width: 640px) { .pc-logo a { width: 184px; height: 104px; padding: 12px 14px; border-radius: 16px; } .pc-logo img { max-height: 46px; } }
