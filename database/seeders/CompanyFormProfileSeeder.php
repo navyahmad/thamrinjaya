@@ -76,27 +76,10 @@ class CompanyFormProfileSeeder extends Seeder
                         }
                     }
 
-                    // Clients / Partners section (active only when company provided real clients in Excel)
+                    // Section klien anak perusahaan sengaja tidak ditampilkan (permintaan klien), jadi dikosongkan dan dinonaktifkan.
                     if ($clientSec = $home->sections->firstWhere('type', 'clients')) {
                         $clientSec->items()->delete();
-                        if (! empty($cfg['clients'])) {
-                            $clientSec->update([
-                                'title' => 'Mitra & Pelanggan Utama',
-                                'subtitle' => 'Perusahaan yang telah mempercayakan kebutuhan produksinya kepada '.$cfg['company']['name'].'.',
-                                'is_active' => true,
-                            ]);
-                            foreach ($cfg['clients'] as $idx => $clientName) {
-                                $clientSec->items()->create([
-                                    'key' => 'client-'.($idx + 1),
-                                    'title' => $clientName,
-                                    'subtitle' => 'Pelanggan utama',
-                                    'sort_order' => $idx + 1,
-                                    'is_active' => true,
-                                ]);
-                            }
-                        } else {
-                            $clientSec->update(['is_active' => false]);
-                        }
+                        $clientSec->update(['is_active' => false]);
                     }
                 }
 
@@ -284,7 +267,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Proses Cetak Offset', 'Pencetakan massal pada mesin offset dengan pemantauan kestabilan warna secara berkala.'],
                     ['Finishing, Die-Cut & QC Akhir', 'Pengerjaan laminasi, pond die-cutting, pengeleman (gluing), sortir kualitas ketat, dan pengiriman ke gudang mitra.'],
                 ],
-                'clients' => [],
             ],
 
             'multipack' => [
@@ -362,16 +344,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Tahap Cetak & Die-Cut', 'Pencetakan identitas visual menggunakan mesin Flexo 5 warna serta pembentukan pola potong khusus (Die-Cut) sesuai spesifikasi.'],
                     ['Finish & Loading Pengiriman', 'Proses pengeleman otomatis (auto glue) atau stitching, pengikatan rapi, inspeksi QC akhir, hingga pengiriman dengan armada pabrik.'],
                 ],
-                'clients' => [
-                    'PT. Panasonic Gobel Life Solutions Manufacturing Indonesia',
-                    'PT. Guntner Indonesia',
-                    'PT. Arisu Indonesia',
-                    'PT. Satu Enam Delapan Benoa',
-                    'PT. Delta Hitech Textiles',
-                    'PT. Sinar Bintang Mulia',
-                    'PT. Agromina Wicaksana',
-                    'PT. Batu Karang',
-                ],
             ],
 
             'hte-rotopack' => [
@@ -446,10 +418,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Laminasi, Die-Cutting & Embossing', 'Penggabungan lapisan film pelindung serta pengerjaan potong presisi (die cutting) maupun emboss sesuai spesifikasi.'],
                     ['Bag Making, Uji Lab QC & Pengiriman', 'Pembentukan roll stock atau kantong pouch diikuti pengujian laboratorium QC sebelum dikirim tepat waktu ke mitra.'],
                 ],
-                'clients' => [
-                    'CV. Sinar Jaya',
-                    'PT. Globalindo Thamrin Jaya',
-                ],
             ],
 
             'maxtech' => [
@@ -522,7 +490,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Instalasi & Commissioning', 'Pengiriman unit, pemasangan di lantai produksi pelanggan, kalibrasi presisi, serta pelatihan pengoperasian operator.'],
                     ['Layanan Maintenance & Sparepart', 'Pendampingan purna jual berkelanjutan mencakup perawatan berkala dan penyediaan suku cadang mesin.'],
                 ],
-                'clients' => [],
             ],
 
             'sinar-jaya' => [
@@ -596,7 +563,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Inspeksi Area Quality Control', 'Pemeriksaan mutu fisik, ukuran, dan kondisi gulungan/lembaran material sebelum proses pemuatan.'],
                     ['Loading & Pengiriman Tepat Waktu', 'Pemuatan di fasilitas loading dock dan pengiriman terjadwal menggunakan armada distribusi CV. Sinar Jaya.'],
                 ],
-                'clients' => [],
             ],
 
             'top-printing' => [
@@ -672,9 +638,6 @@ class CompanyFormProfileSeeder extends Seeder
                     ['Proses Cetak Sublim / Digital', 'Pencetakan menggunakan Mesin Grando dan mesin digital printing dengan kontrol ketajaman serta akurasi warna.'],
                     ['Transfer Press, Konveksi & Perakitan Box', 'Proses pemindahan tinta sublimasi ke serat kain, penjahitan konveksi rapi, atau pembentukan struktur hardbox/rigid box.'],
                     ['Quality Control & Pengiriman', 'Pemeriksaan kerapian jahitan, ketajaman warna, dan kekuatan box sebelum dikemas dan diserahkan kepada pelanggan.'],
-                ],
-                'clients' => [
-                    'PT. Greenfield Indonesia',
                 ],
             ],
         ];

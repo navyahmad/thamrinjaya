@@ -103,11 +103,23 @@ class SubsidiaryPresentationTest extends TestCase
         $response->assertDontSee('has-black-outline', false);
     }
 
+    public function test_client_section_is_never_rendered_on_subsidiary_pages(): void
+    {
+        $this->seed();
+        $site = Company::where('slug', 'multipack')->firstOrFail()->site;
+        $section = $site->pages->flatMap->sections->firstWhere('type', 'clients');
+        $section->update(['is_active' => true, 'title' => 'Mitra & Pelanggan Utama']);
+        SectionItem::factory()->for($section, 'section')->create(['title' => 'Klien tersembunyi', 'image_path' => null]);
+
+        $this->get(route('company.show', 'multipack'))->assertOk()
+            ->assertDontSee('Klien tersembunyi')->assertDontSee('Mitra &amp; Pelanggan Utama', false)->assertDontSee('cms-section-clients', false);
+    }
+
     public function test_optional_content_uses_shared_components_and_stays_in_its_own_company(): void
     {
         $this->seed();
         $site = Company::where('slug', 'hte-rotopack')->firstOrFail()->site;
-        foreach (['clients', 'capacity', 'csr', 'vision_mission', 'certifications'] as $type) {
+        foreach (['capacity', 'csr', 'vision_mission', 'certifications'] as $type) {
             $section = $site->pages->flatMap->sections->firstWhere('type', $type);
             $section->update(['is_active' => true]);
             SectionItem::factory()->for($section, 'section')->create([
@@ -117,10 +129,10 @@ class SubsidiaryPresentationTest extends TestCase
         }
 
         $response = $this->get(route('company.show', 'hte-rotopack'))->assertOk();
-        foreach (['clients', 'capacity', 'csr', 'vision_mission', 'certifications'] as $type) {
+        foreach (['capacity', 'csr', 'vision_mission', 'certifications'] as $type) {
             $response->assertSee('gp-items-'.$type, false)->assertSee('Konten khusus HTE '.$type);
         }
-        $response->assertSee('Logo belum tersedia')->assertSee('Dokumentasi belum tersedia')->assertSee('Dokumen belum tersedia');
+        $response->assertDontSee('Logo belum tersedia')->assertSee('Dokumentasi belum tersedia')->assertSee('Dokumen belum tersedia');
         $this->get(route('company.show', 'multipack'))->assertDontSee('Konten khusus HTE');
         $homeResponse = $this->get('/')->assertOk()->assertSee('data-unit-grid', false)
             ->assertDontSee('layout-subsidiary', false)->assertDontSee('gp-group-grid', false);

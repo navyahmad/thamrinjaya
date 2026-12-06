@@ -1,4 +1,6 @@
-@if($subsidiaryLayout && $section->type === 'group')
+@if($section->type === 'clients')
+{{-- Section klien tidak ditampilkan sebagai blok terpisah. Logo klien grup tampil di marquee halaman gateway (gateway-journey). --}}
+@elseif($subsidiaryLayout && $section->type === 'group')
 @include('portal.subsidiary-group')
 @elseif(in_array($section->type, ['gateway', 'group'], true))
 @include('portal.gateway-journey')
@@ -12,37 +14,7 @@
 <div class="shell">
 @if($preview && !$section->is_active)<p class="demo-note">Section nonaktif</p>@endif
 @if($section->title || ($section->subtitle && !($subsidiaryLayout && $section->type === 'about')))<div class="cms-section-head">@if($section->title)<h2>{{ $section->title }}</h2>@endif @if($section->subtitle && !($subsidiaryLayout && $section->type === 'about') && !($section->type === 'map' && $section->subtitle === \App\Actions\Cms\GlobalindoPilot::DEMO_MAP_SUBTITLE && !$content->demoMapPlaceholder($section, $site)))<p>{{ $section->subtitle }}</p>@endif</div>@endif
-@if($subsidiaryLayout && $section->type === 'clients' && $records->isNotEmpty())
-@php
-// Too few names to scroll without visibly repeating them: show each once.
-$gxStatic = $records->count() < 4;
-$gxRows = $records->count() >= 6 ? 2 : 1;
-$gxCopies = $gxStatic ? 1 : 2;
-$gxReps = $gxStatic ? 1 : max(1, (int) ceil(8 / $records->count()));
-@endphp
-<div @class(['gp-items gp-items-clients gx-marquee', 'is-static' => $gxStatic])>
-@for($row = 0; $row < $gxRows; $row++)
-<div @class(['gx-marquee-row', 'is-reverse' => $row % 2 === 1])><div class="gx-marquee-track">
-@for($copy = 0; $copy < $gxCopies; $copy++)
-<ul class="gx-marquee-set" @if($copy === 1 || $row === 1) aria-hidden="true" @endif>
-@for($rep = 0; $rep < $gxReps; $rep++)
-@foreach($row === 1 ? $records->reverse() : $records as $item)
-@php($gxLogo = \App\Actions\Cms\MediaManager::url($item->image_path))
-@php($gxHref = $content->link($item->link_url, $page, $preview))
-<li class="gx-logo{{ $gxLogo ? ' has-logo' : '' }}{{ (! $gxLogo && $item->subtitle) ? ' is-partner' : '' }}">
-@if($gxHref)<a href="{{ $gxHref }}" @if($copy === 1) tabindex="-1" @endif>@endif
-@if($gxLogo)<img src="{{ $gxLogo }}" alt="{{ $item->image_alt ?: $item->title }}" loading="lazy">@elseif($item->subtitle)<span class="gx-partner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h6"/></svg></span>@if($item->subtitle)<span class="gx-partner-tag">{{ $item->subtitle }}</span>@endif @else<span class="gx-logo-mark" aria-hidden="true">+</span><span class="gx-logo-note">Logo belum tersedia</span>@endif
-<span class="gx-logo-name">{{ $item->title }}</span>
-@if($gxHref)</a>@endif
-</li>
-@endforeach
-@endfor
-</ul>
-@endfor
-</div></div>
-@endfor
-</div>
-@elseif($subsidiaryLayout && in_array($section->type, ['clients', 'capacity', 'csr', 'vision_mission', 'certifications'], true))
+@if($subsidiaryLayout && in_array($section->type, ['capacity', 'csr', 'vision_mission', 'certifications'], true))
 @include('portal.subsidiary-items')
 @else
 @switch($section->type)

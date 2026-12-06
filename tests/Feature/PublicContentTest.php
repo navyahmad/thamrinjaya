@@ -218,7 +218,7 @@ class PublicContentTest extends TestCase
     {
         $site = $this->publishSite(Company::factory()->create(['is_active' => true]));
         $home = $site->pages()->where('slug', 'home')->firstOrFail();
-        $section = PageSection::factory()->for($home)->create(['type' => 'clients', 'settings' => ['source' => 'items', 'limit' => 2]]);
+        $section = PageSection::factory()->for($home)->create(['type' => 'csr', 'settings' => ['source' => 'items', 'limit' => 2]]);
         SectionItem::factory()->create(['page_section_id' => $section->id, 'title' => 'Second client', 'sort_order' => 2, 'link_url' => 'javascript:alert(1)']);
         SectionItem::factory()->create(['page_section_id' => $section->id, 'title' => 'First client', 'sort_order' => 1]);
         SectionItem::factory()->create(['page_section_id' => $section->id, 'title' => 'Limited client', 'sort_order' => 3]);

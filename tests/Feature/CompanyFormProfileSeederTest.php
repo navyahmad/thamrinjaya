@@ -21,12 +21,13 @@ class CompanyFormProfileSeederTest extends TestCase
         $this->assertNull($company->hours);
         $this->assertSame('boxpackaging.id@gmail.com', $company->email);
         $clients = $company->site->pages()->where('slug', 'home')->firstOrFail()->sections()->where('type', 'clients')->firstOrFail();
-        $this->assertSame(['PT. Greenfield Indonesia'], $clients->items()->pluck('title')->all());
+        $this->assertFalse($clients->is_active);
+        $this->assertSame(0, $clients->items()->count());
 
         $this->get(route('company.show', 'multipack'))->assertOk()
             ->assertSee('Super Team, Satu Tekad, Utamakan Kualitas.')
             ->assertSee('400.000')
-            ->assertSee('PT. Guntner Indonesia')
+            ->assertDontSee('PT. Guntner Indonesia')
             ->assertSee('id="cluster-about-us-vision-mission"', false)
             ->assertDontSee('Logo belum tersedia');
     }

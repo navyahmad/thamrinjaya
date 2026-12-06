@@ -20,10 +20,10 @@ class GlobalindoPresentationTest extends TestCase
         $brand = $site->getAttributes();
 
         $this->get(route('company.show', 'globalindo'))->assertOk()
-            ->assertSee('gp-items-clients', false)->assertSee('gp-items-capacity', false)
+            ->assertDontSee('gp-items-clients', false)->assertSee('gp-items-capacity', false)
             ->assertSee('gp-items-csr', false)->assertSee('gp-items-vision_mission', false)
             ->assertSee('gp-items-certifications', false)->assertSee('gp-group-grid', false)
-            ->assertSee('Logo belum tersedia')->assertSee('Dokumentasi belum tersedia')
+            ->assertDontSee('Logo belum tersedia')->assertSee('Dokumentasi belum tersedia')
             ->assertSee('Dokumen belum tersedia')->assertSee('Data simulasi')
             ->assertSee('Foto belum tersedia')->assertDontSee('data-unit-grid', false);
         $this->assertSame($brand, $site->fresh()->getAttributes());
@@ -52,12 +52,11 @@ class GlobalindoPresentationTest extends TestCase
         ]);
 
         $this->get(route('company.show', 'globalindo'))->assertOk()
-            ->assertSee('Client <script>bad()</script>')->assertDontSee('<script>bad()</script>', false)
-            ->assertSee('alt="Logo &quot;&gt;&lt;script&gt;bad()&lt;/script&gt;"', false)
-            ->assertSee('src="'.url('/storage/media/images/client.png').'"', false)
+            ->assertDontSee('Client <script>bad()</script>')->assertDontSee('<script>bad()</script>', false)
+            ->assertDontSee('/storage/media/images/client.png', false)
             ->assertSee('src="'.url('/storage/media/images/certificate.png').'"', false)
             ->assertSee('href="'.url('/storage/media/documents/certificate.pdf').'"', false)
-            ->assertSee('Penerbit uji')->assertSee('Lihat sertifikat PDF')->assertSee('https://example.com', false);
+            ->assertSee('Penerbit uji')->assertSee('Lihat sertifikat PDF');
     }
 
     public function test_carousel_controls_only_render_for_multiple_globalindo_slides(): void

@@ -54,6 +54,10 @@ $achievements = [
  ['icon' => 'award', 'value' => 30, 'suffix' => '+', 'label' => 'Tahun pengalaman (contoh)', 'photo' => 'depan1'],
 ];
 $clientUnits = $records->filter(fn ($unit) => $unit->site?->logo_path)->values();
+// Logo klien grup (section Clients milik situs holding); bila kosong, tampilkan logo unit usaha seperti semula.
+$gcSection = \App\Models\PageSection::where('type', 'clients')->where('is_active', true)->whereHas('page', fn ($query) => $query->where('site_id', $site->id))->first();
+$groupClients = $gcSection ? $content->records($gcSection, $site, $preview)->filter(fn ($item) => \App\Actions\Cms\MediaManager::url($item->image_path))->values() : collect();
+$pcItems = $groupClients->isNotEmpty() ? $groupClients : $clientUnits;
 @endphp
 <section class="pa-section" id="achievement" aria-labelledby="achievement-title">
 <div class="shell">
@@ -69,27 +73,39 @@ $clientUnits = $records->filter(fn ($unit) => $unit->site?->logo_path)->values()
 </div>
 </div>
 </section>
-@if($clientUnits->isNotEmpty())
-@php $pcReps = max(2, (int) ceil(8 / $clientUnits->count())); @endphp
-<section class="pc-section" id="client" aria-labelledby="client-title">
+@if($pcItems->isNotEmpty())
+@php $pcSplit = $groupClients->count() >= 12; @endphp
+<section @class(['pc-section', 'is-light' => $groupClients->isNotEmpty()]) id="client" aria-labelledby="client-title">
 <div class="shell">
 <div class="pc-head" data-reveal>
 <h2 class="pc-title" id="client-title">Dipercaya oleh perusahaan-perusahaan terkemuka</h2>
-<p class="pc-subtitle">Unit usaha manufaktur dan industri strategis yang tergabung dalam jaringan Thamrin Jaya Group.</p>
+<p class="pc-subtitle">{{ $groupClients->isNotEmpty() ? 'Perusahaan yang telah bekerja sama dengan unit usaha Thamrin Jaya Group.' : 'Unit usaha manufaktur dan industri strategis yang tergabung dalam jaringan Thamrin Jaya Group.' }}</p>
 </div>
 <div class="pc-marquee">
 @for($row = 0; $row < 2; $row++)
-<div @class(['gx-marquee-row', 'is-reverse' => $row % 2 === 1])><div class="gx-marquee-track">
+@php
+$pcRowItems = $pcSplit ? $pcItems->chunk((int) ceil($pcItems->count() / 2))->get($row, collect()) : ($row === 1 ? $pcItems->reverse() : $pcItems);
+$pcReps = max($pcSplit ? 1 : 2, (int) ceil(8 / max(1, $pcRowItems->count())));
+// Kecepatan tetap (sekitar 60 px per detik) berapa pun jumlah logonya.
+$pcSeconds = max(36, (int) round($pcRowItems->count() * $pcReps * 266 / 60));
+@endphp
+<div @class(['gx-marquee-row', 'is-reverse' => $row % 2 === 1])><div class="gx-marquee-track" style="--gx-seconds: {{ $pcSeconds }}s">
 @for($copy = 0; $copy < 2; $copy++)
 <ul class="gx-marquee-set" @if($copy === 1 || $row === 1) aria-hidden="true" @endif>
 @for($rep = 0; $rep < $pcReps; $rep++)
-@foreach($row === 1 ? $clientUnits->reverse() : $clientUnits as $unit)
+@foreach($pcRowItems as $unit)
+@if($groupClients->isNotEmpty())
+<li class="pc-logo is-client">
+<span class="pc-logo-card"><img src="{{ \App\Actions\Cms\MediaManager::url($unit->image_path) }}" alt="{{ $unit->image_alt ?: $unit->title }}" loading="lazy"></span>
+</li>
+@else
 <li class="pc-logo">
 <a href="{{ route('company.show', $unit->slug) }}" @if($copy === 1 || $row === 1) tabindex="-1" @endif>
 <img src="{{ \App\Actions\Cms\MediaManager::url($unit->site->logo_path) }}" alt="{{ $unit->site->logo_alt ?: $unit->name }}" loading="lazy">
 <span class="pc-logo-name">{{ $unit->short_name }}</span>
 </a>
 </li>
+@endif
 @endforeach
 @endfor
 </ul>

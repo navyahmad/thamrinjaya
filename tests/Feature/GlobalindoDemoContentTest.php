@@ -23,8 +23,8 @@ class GlobalindoDemoContentTest extends TestCase
         $this->seed(GlobalindoDemoContentSeeder::class);
 
         $response = $this->get(route('company.show', 'globalindo'))->assertOk()
-            ->assertSeeInOrder(['id="cluster-about-us-vision-mission"', 'id="cluster-home-capacity"', 'id="cluster-home-clients"', 'id="cluster-home-csr"', 'id="cluster-about-us-certifications"', 'id="cluster-about-us-the-group"', 'id="cluster-contact-map"', 'id="cluster-contact-contact"'], false)
-            ->assertSee('Logo Klien 04')->assertSee('Data simulasi')
+            ->assertSeeInOrder(['id="cluster-about-us-vision-mission"', 'id="cluster-home-capacity"', 'id="cluster-home-csr"', 'id="cluster-about-us-certifications"', 'id="cluster-about-us-the-group"', 'id="cluster-contact-map"', 'id="cluster-contact-contact"'], false)
+            ->assertDontSee('Logo Klien 04')->assertDontSee('id="cluster-home-clients"', false)->assertSee('Data simulasi')
             ->assertSee('bukan misi resmi Globalindo')->assertSee('Dokumen sertifikasi belum tersedia')
             ->assertSee('Placeholder peta, bukan lokasi Globalindo.')
             ->assertDontSee('maps.google.com', false)->assertDontSee('Lihat sertifikat PDF');
@@ -75,7 +75,7 @@ class GlobalindoDemoContentTest extends TestCase
             ])->assertSessionHasNoErrors()->assertRedirect();
         $this->assertSame('Nama dari editor', $item->fresh()->title);
         $company->update(['map_query' => 'Lokasi uji']);
-        $this->get(route('company.show', 'globalindo'))->assertSee('Nama dari editor')
+        $this->get(route('company.show', 'globalindo'))->assertDontSee('Nama dari editor')
             ->assertSee('maps.google.com/maps?q=Lokasi%20uji', false)->assertDontSee('Placeholder peta')->assertDontSee('Demo: lokasi perusahaan belum ditentukan.');
     }
 
