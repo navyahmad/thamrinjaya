@@ -3296,7 +3296,7 @@
 
 /* ===== HP: hero anak perusahaan lebih ringkas dan minimalis (tanpa foto produk melayang) ===== */
 @media (max-width: 600px) {
-    .layout-subsidiary .gx-slide.cms-hero-slide { gap: 16px; padding: 18px 18px 28px; }
+    .layout-subsidiary .gx-slide.cms-hero-slide { gap: 16px; align-content: end; min-height: max(560px, calc(100svh - 150px)); padding: 18px 18px 34px; }
     .layout-subsidiary .gx-photos { display: none; }
     .layout-subsidiary .gx-card { gap: 8px 12px; padding: 12px 14px; border-radius: 18px; }
     .layout-subsidiary .gx-card-logo { height: 28px; max-width: 110px; }
