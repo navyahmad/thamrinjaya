@@ -3293,3 +3293,20 @@
 
 /* Nomor telepon di footer ditebalkan */
 .cms-footer .cms-footer-phones a { font-weight: 700; color: #3f2f6b; }
+
+/* ===== HP: hero anak perusahaan lebih ringkas dan minimalis (tanpa foto produk melayang) ===== */
+@media (max-width: 600px) {
+    .layout-subsidiary .gx-slide.cms-hero-slide { gap: 16px; padding: 18px 18px 28px; }
+    .layout-subsidiary .gx-photos { display: none; }
+    .layout-subsidiary .gx-card { gap: 8px 12px; padding: 12px 14px; border-radius: 18px; }
+    .layout-subsidiary .gx-card-logo { height: 28px; max-width: 110px; }
+    .layout-subsidiary .gx-card-title { font-size: 16px; line-height: 1.15; }
+    .layout-subsidiary .gx-pill { padding: 4px 4px 4px 14px; font-size: 11.5px; }
+    .layout-subsidiary .gx-pill i { width: 24px; height: 24px; font-size: 12px; }
+    .layout-subsidiary .gx-copy h1, .layout-subsidiary .gx-copy h2 { max-width: none; font-size: clamp(22px, 6.6vw, 27px); line-height: 1.12; letter-spacing: -.025em; }
+    .layout-subsidiary .gx-copy .cms-hero-sub { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+    .layout-subsidiary .gx-copy .cms-hero-lead { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .layout-subsidiary .gx-copy .cms-hero-actions { margin-top: 16px; }
+    .layout-subsidiary .gx-copy .cms-hero-actions .button { min-height: 40px; padding-block: 0; padding-inline: 18px; font-size: 13px; }
+    .layout-subsidiary .gx-copy .cms-hero-actions .button svg { width: 15px; height: 15px; }
+}
