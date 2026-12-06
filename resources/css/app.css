@@ -1547,7 +1547,14 @@
     .layout-subsidiary [data-catalog] .gx-product-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 @media (max-width: 480px) {
-    .layout-subsidiary [data-catalog] .gx-product-track { grid-template-columns: 1fr; gap: 14px; }
+    .layout-subsidiary [data-catalog] .gx-product-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card { padding: 10px; border-radius: 14px; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card > img { margin-bottom: 10px; padding: 6px; border-radius: 10px; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card > .cms-kicker { max-width: 100%; margin-bottom: 6px; font-size: 9px; letter-spacing: .04em; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card h3 { font-size: 14px; line-height: 1.2; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card p { margin-top: 6px; font-size: 11.5px; line-height: 1.45; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card > .gx-prod-desc { -webkit-line-clamp: 3; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card :is(.cms-link, .button, button) { margin-top: 10px; font-size: 11.5px; }
 }
 @media (max-width: 440px) {
     .layout-subsidiary .cms-section-process .cms-card { padding-right: 48px; padding-left: 72px; }
@@ -3309,4 +3316,15 @@
     .layout-subsidiary .gx-copy .cms-hero-actions { margin-top: 16px; }
     .layout-subsidiary .gx-copy .cms-hero-actions .button { min-height: 40px; padding-block: 0; padding-inline: 18px; font-size: 13px; }
     .layout-subsidiary .gx-copy .cms-hero-actions .button svg { width: 15px; height: 15px; }
+}
+
+/* ===== HP: katalog produk 2 kolom, kartu ringkas ===== */
+@media (max-width: 480px) {
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card > .cms-kicker { left: 10px; top: 10px; max-width: calc(100% - 20px); text-overflow: ellipsis; padding: 3px 8px; font-size: 8.5px; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card > img { aspect-ratio: 1 / 1; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card h3 { margin-inline: 4px; }
+    .layout-subsidiary [data-catalog] .gx-product-track > .cms-card .gx-prod-desc { margin: 4px 4px 0; font-size: 11px; line-height: 1.4; }
+    .layout-subsidiary [data-catalog] .gx-prod-actions { margin: auto 0 0; padding-top: 10px; }
+    .layout-subsidiary [data-catalog] .cms-card > .gx-prod-actions > .cms-link { width: 100%; height: 34px; padding: 0 10px; font-size: 11px; }
+    .layout-subsidiary [data-catalog] .gx-prod-actions .gx-prod-ask { display: none; }
 }
