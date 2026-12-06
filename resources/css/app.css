@@ -3290,3 +3290,6 @@
     .pc-title { font-size: 23px; }
     .pc-subtitle { font-size: 13.5px; }
 }
+
+/* Nomor telepon di footer ditebalkan */
+.cms-footer .cms-footer-phones a { font-weight: 700; color: #3f2f6b; }
