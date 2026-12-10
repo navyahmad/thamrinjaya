@@ -32,11 +32,11 @@ class DatabaseSeeder extends Seeder
         ];
         $banners = [
             'globalindo' => 'images/globalindo-building.jpg',
-            'multipack' => 'images/multipack-building.jpg',
+            'multipack' => 'images/multipack-depan.webp',
             'hte-rotopack' => 'images/hte-rotopack-building.webp',
             'maxtech' => 'images/maxtech-building.webp',
-            'sinar-jaya' => 'images/sinar-jaya-building.webp',
-            'top-printing' => 'images/top-printing-building.webp',
+            'sinar-jaya' => 'images/sinar-jaya-depan.webp',
+            'top-printing' => 'images/top-printing-depan.webp',
         ];
         foreach ($units as $index => [$slug, $name, $short, $sector, $tagline, $accent, $illustration, $summary, $products]) {
             $company = Company::firstOrCreate(['slug' => $slug], [

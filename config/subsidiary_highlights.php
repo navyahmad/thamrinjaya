@@ -30,7 +30,7 @@ return [
             ['images/highlights/multipack-322-navy3-img_0422-edit.webp', 'studio', 'box'],
             ['images/highlights/multipack-cc-flexo.webp', 'studio', 'shield'],
             ['images/highlights/multipack-178-navy2-img_0363-edit.webp', 'studio', 'tag'],
-            ['images/highlights/multipack-multipack-building.webp', 'photo', 'truck'],
+            ['images/highlights/multipack-depan.webp', 'photo', 'truck'],
         ],
         'capacity' => [
             ['images/highlights/multipack-178-navy2-img_0363-edit.webp', 'studio'],
@@ -84,11 +84,11 @@ return [
             ['images/highlights/sinar-jaya-tipping-paper-cut.webp', 'studio', 'grid'],
             ['images/highlights/sinar-jaya-cigarette-filter-cut.webp', 'studio', 'shield'],
             ['images/highlights/sinar-jaya-splicing-cut.webp', 'studio', 'tag'],
-            ['images/highlights/sinar-jaya-sinar-jaya-building.webp', 'photo', 'truck'],
+            ['images/highlights/sinar-jaya-depan.webp', 'photo', 'truck'],
         ],
         'capacity' => [
             ['images/highlights/sinar-jaya-tipping-paper-cut.webp', 'studio'],
-            ['images/highlights/sinar-jaya-sinar-jaya-building.webp', 'photo'],
+            ['images/highlights/sinar-jaya-depan.webp', 'photo'],
             ['images/highlights/sinar-jaya-cigarette-rods-cut.webp', 'studio'],
         ],
         'collage' => [
@@ -102,7 +102,7 @@ return [
             ['images/highlights/top-printing-img_0470.webp', 'photo', 'drop'],
             ['images/highlights/top-printing-312-navy3-img_0464-edit.webp', 'studio', 'box'],
             ['images/highlights/top-printing-314-navy3-img_0463-edit.webp', 'studio', 'brush'],
-            ['images/highlights/top-printing-top-printing-building.webp', 'photo', 'clock'],
+            ['images/highlights/top-printing-depan.webp', 'photo', 'clock'],
         ],
         'capacity' => [
             ['images/highlights/top-printing-img_0470.webp', 'photo'],
