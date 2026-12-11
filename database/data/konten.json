@@ -4395,6 +4395,27 @@
             "is_active": 1,
             "created_at": "2026-12-06 03:43:33",
             "updated_at": "2026-12-06 03:43:33"
+        },
+        {
+            "id": 212,
+            "page_section_id": 4,
+            "key": "client-42",
+            "title": "Castrol",
+            "subtitle": null,
+            "body": null,
+            "image_path": "images/clients/42-castrol.webp",
+            "image_alt": "Logo Castrol",
+            "file_path": null,
+            "link_label": null,
+            "link_url": null,
+            "value": null,
+            "unit": null,
+            "occurred_on": null,
+            "settings": null,
+            "sort_order": 38,
+            "is_active": 1,
+            "created_at": "2026-12-11 06:42:28",
+            "updated_at": "2026-12-11 06:42:28"
         }
     ],
     "company_service": [

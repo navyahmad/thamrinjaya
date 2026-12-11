@@ -54,6 +54,7 @@ class GroupClientLogosSeeder extends Seeder
         '39' => 'PT. Roi Surya Farma Prima',
         '40' => 'PT. Serba Gurih',
         '41' => 'Usfariati Bakery',
+        '42' => 'Castrol',
     ];
 
     public function run(): void
