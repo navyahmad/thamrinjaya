@@ -31,10 +31,9 @@ $photos = [
 <div class="ph-shade" aria-hidden="true"></div>
 <div class="shell ph-inner">
 <div class="ph-copy">
-<span class="ph-eyebrow">{{ $site->resolvedName() }}</span>
-<{{ $headingTag }} class="ph-title">Solusi kemasan <span>&amp; industri rokok</span> terpadu</{{ $headingTag }}>
+<{{ $headingTag }} class="ph-title" lang="en">Your Trusted <span>Printing &amp; Packaging</span> Solution</{{ $headingTag }}>
 <i class="ph-line" aria-hidden="true"></i>
-<p>{{ $total ?: 6 }} perusahaan di bawah satu grup, melayani material rokok, kemasan cetak, mesin tembakau, serta karton dan converting untuk kebutuhan industri Anda.</p>
+<p>Satu grup, {{ $total ?: 6 }} perusahaan yang saling menguatkan. Dari kemasan cetak, material dan mesin industri rokok, hingga karton box, semua kebutuhan Anda terpenuhi dari satu pintu.</p>
 <div class="ph-actions"><a class="ph-btn" href="#unit-usaha">Jelajahi unit usaha <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ph-btn is-ghost" href="#achievement">Lihat pencapaian</a></div>
 </div>
 <div class="ph-side">
